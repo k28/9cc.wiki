@@ -9,3 +9,20 @@ Dockerを起動する際に、オプションを指定しないとデバッグ�
 $ docker run -it --cap-add=SYS_PTRACE --security-opt seccomp=unconfined <リポジトリ名> /bin/bash
 ```
 
+## Dockerイメージの再開
+ホストマシンを再起動した時など、Dockerのイメージが停止している場合に開発を再開する方法  
+まずはDockerイメージが停止しているか確認する
+```
+$ docker ps -a
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+a4d35f2e2fd9        k28/ubuntu          "/bin/bash"         3 months ago        Up 7 minutes                            gallant_napier
+```
+止まっているイメージを再開して、attachする  
+(上記の場合は動いているのでattachのみでOK)  
+```
+$ docker start a4d35f2e2fd9
+$ docker attach a4d35f2e2fd9
+```
+コンテナを動作させた状態のまま、抜けるにはC-p, C-q  
+
+
