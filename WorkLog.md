@@ -4,8 +4,10 @@
 - __done__ < <= > >= (relational)を実装する
 
 ## 制御構文
-- else句の実装
-- blockの実装変更
+- __done__ if while for の実装変更
+    __done__ expr()を導入して実装を簡略化する -> いったん保留
+- __done__ else句の実装
+- blockの実装変更 -> 保留
 
 ## ブロック
 - __done__ ブロックの追加
@@ -44,6 +46,5 @@
 
 # 未実装の項目
 気がついたら付け足していきます
-- if-elseのelse句
 - break, continue
 
