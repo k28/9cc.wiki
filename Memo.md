@@ -31,6 +31,6 @@ endfunction
 
 [Compiler Exploler](https://godbolt.org/)の設定
 
-- Output... の[Intel asm syntax]をONにする -> Compiler Boolと同じ記法になる
+- Output... の[Intel asm syntax]をONにする -> Compiler Bookと同じ記法になる
 
 
