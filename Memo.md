@@ -33,4 +33,18 @@ endfunction
 
 - Output... の[Intel asm syntax]をONにする -> Compiler Bookと同じ記法になる
 
+## ダイナミックリンク
+```
+/usr/bin/ld: /tmp/ccyB40LQ.o: relocation R_X86_64_32S against `.data' can not be used when making a PIE object; recompile with -fPIC
+/usr/bin/ld: final link failed: Nonrepresentable section on output
+collect2: error: ld returned 1 exit status
+```
+
+こんなエラーが出たのは、スタティックリンクしていたからのようです。  
+9ccで作成したtmp.sを実行する時に-staticがないと怒られます。    
+
+```
+gcc -static -o tmp tmp.s tes.o
+```
+詳しくは[ここ](https://www.sigbus.info/compilerbook#dynamic-linking)参照
 
