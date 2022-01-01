@@ -10,6 +10,23 @@ Dockerを起動する際に、オプションを指定しないとデバッグ�
 $ docker run -it --cap-add=SYS_PTRACE --security-opt seccomp=unconfined <リポジトリ名> /bin/bash
 ```
 
+## M1 Macで開発する場合
+
+以下のコマンドで開発用のDokcerを作成する(compilerbookオリジナルのDockerイメージだと実行に失敗するので少し変更してあります)
+```
+$ docker build -t compilerbook ./9cc/Docker
+```
+
+9ccのあるディレクトリで9ccを実行する
+```
+# make とテストを実行する場合
+$ docker run --rm -v $(pwd)/9cc:/9cc -w /9cc compilerbook make test
+
+# docker上のbashを使う場合
+$ docker run --rm -it -v $(pwd)/9cc:/9cc compilerbook
+```
+
+
 ## Dockerイメージの再開
 ホストマシンを再起動した時など、Dockerのイメージが停止している場合に開発を再開する方法  
 まずはDockerイメージが停止しているか確認する
